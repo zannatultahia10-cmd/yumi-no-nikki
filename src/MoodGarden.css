@@ -1,0 +1,1184 @@
+
+@import url("https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap");
+
+.mood-garden-page {
+  --mg-pink: #d98da8;
+  --mg-dark: #59485c;
+  --mg-muted: #98899b;
+  --mg-cream: #fffaf7;
+  width: 100%;
+  min-height: 100vh;
+  padding: 38px 5%;
+  color: var(--mg-dark);
+  font-family: "DM Sans", sans-serif;
+  background:
+    radial-gradient(ellipse at 10% 10%, #f9e9ef 0%, transparent 35%),
+    radial-gradient(ellipse at 90% 35%, #e9f3e9 0%, transparent 35%),
+    #fffaf8;
+  box-sizing: border-box;
+}
+
+.mood-garden-page * {
+  box-sizing: border-box;
+}
+
+.mg-header {
+  max-width: 1100px;
+  margin: 0 auto 35px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.mg-eyebrow,
+.mg-section-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: #bd829c;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+.mg-heading h1 {
+  margin: 12px 0 10px;
+  font-family: "Playfair Display", serif;
+  font-size: clamp(35px, 5vw, 52px);
+  font-weight: 500;
+  color: #665064;
+}
+
+.mg-heading p {
+  color: #988b9b;
+  line-height: 1.8;
+  font-size: 14px;
+}
+
+.mg-header-flower {
+  font-size: 75px;
+  opacity: 0.85;
+  animation: mg-float 4s ease-in-out infinite;
+}
+
+.mg-garden-scene {
+  position: relative;
+  max-width: 1100px;
+  min-height: 440px;
+  margin: 0 auto;
+  overflow: hidden;
+  border-radius: 28px;
+  background: linear-gradient(180deg, #dcecf2 0%, #e9f0e7 58%, #a9c99f 100%);
+  box-shadow: 0 15px 45px #9c82921c;
+  transition: background 1s ease;
+}
+
+.mg-garden-scene.weather-rainy {
+  background: linear-gradient(180deg, #aabed0 0%, #c8d7dc 58%, #92b19d 100%);
+}
+
+.mg-garden-scene.weather-foggy {
+  background: linear-gradient(180deg, #d7d9df 0%, #e4e5dc 58%, #b5c7ad 100%);
+}
+
+.mg-garden-scene.weather-moonlight {
+  background: linear-gradient(180deg, #333d61 0%, #69718c 55%, #778c83 100%);
+}
+
+.mg-scene-sun {
+  position: absolute;
+  top: 38px;
+  right: 85px;
+  font-size: 48px;
+  filter: drop-shadow(0 0 15px #ffe5a6);
+  animation: mg-float 5s ease-in-out infinite;
+}
+
+.weather-moonlight .mg-scene-sun {
+  filter: drop-shadow(0 0 20px #e0dfff);
+}
+
+.mg-weather-label {
+  position: absolute;
+  top: 23px;
+  left: 25px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 14px;
+  border-radius: 30px;
+  background: #ffffffa8;
+  color: #687b7b;
+  font-size: 11px;
+  z-index: 4;
+  backdrop-filter: blur(8px);
+}
+
+.mg-weather-label svg {
+  width: 15px;
+  height: 15px;
+}
+
+.weather-moonlight .mg-weather-label {
+  background: #ffffff20;
+  color: #fff;
+}
+
+.mg-garden-intro {
+  position: relative;
+  z-index: 2;
+  padding-top: 100px;
+  text-align: center;
+}
+
+.mg-garden-intro > span {
+  color: #6d8e80;
+  font-size: 9px;
+  letter-spacing: 3px;
+  font-weight: 700;
+}
+
+.mg-garden-intro h2 {
+  margin: 10px 0 7px;
+  color: #4f6659;
+  font-family: "Playfair Display", serif;
+  font-size: clamp(22px, 3vw, 30px);
+  font-weight: 500;
+}
+
+.mg-garden-intro p {
+  margin: 0;
+  color: #718b7e;
+  font-size: 12px;
+}
+
+.weather-moonlight .mg-garden-intro > span,
+.weather-moonlight .mg-garden-intro h2,
+.weather-moonlight .mg-garden-intro p {
+  color: #fff;
+}
+
+.mg-cloud {
+  position: absolute;
+  font-size: 55px;
+  opacity: 0.5;
+  animation: mg-cloud-move 25s linear infinite;
+}
+
+.mg-cloud-one {
+  top: 65px;
+  left: 25%;
+}
+
+.mg-cloud-two {
+  top: 115px;
+  left: 70%;
+  font-size: 38px;
+  animation-delay: -12s;
+}
+
+.weather-moonlight .mg-cloud {
+  opacity: 0.15;
+}
+
+.mg-flower-field {
+  position: absolute;
+  z-index: 3;
+  bottom: 58px;
+  left: 3%;
+  right: 3%;
+  height: 190px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: clamp(4px, 2.5vw, 28px);
+  flex-wrap: wrap;
+  overflow: hidden;
+  padding: 0 10px;
+}
+
+.mg-empty-garden {
+  position: absolute;
+  bottom: 5px;
+  text-align: center;
+  color: #55745c;
+  font-size: 12px;
+}
+
+.mg-empty-flower {
+  font-size: 48px;
+  animation: mg-float 3s ease-in-out infinite;
+}
+
+.mg-grown-flower {
+  position: relative;
+  width: 54px;
+  height: var(--flower-height);
+  flex: 0 0 54px;
+  border: 0;
+  padding: 0;
+  background: transparent;
+  cursor: pointer;
+  animation: mg-grow 0.8s ease both;
+  animation-delay: var(--flower-delay);
+  transition: transform 0.25s ease;
+}
+
+.mg-grown-flower:hover {
+  transform: translateY(-9px) scale(1.1);
+}
+
+.mg-flower-emoji {
+  position: absolute;
+  z-index: 2;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 34px;
+  filter: drop-shadow(0 4px 3px #566a4020);
+}
+
+.mg-flower-stem {
+  position: absolute;
+  top: 30px;
+  bottom: 20px;
+  left: 26px;
+  width: 3px;
+  border-radius: 5px;
+  background: #638c63;
+}
+
+.mg-flower-leaf {
+  position: absolute;
+  top: 60%;
+  width: 14px;
+  height: 8px;
+  background: #7ba77a;
+}
+
+.mg-flower-leaf.left {
+  left: 12px;
+  border-radius: 100% 0 100% 0;
+  transform: rotate(25deg);
+}
+
+.mg-flower-leaf.right {
+  right: 10px;
+  border-radius: 0 100% 0 100%;
+  transform: rotate(-25deg);
+}
+
+.mg-flower-date {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  color: #fff;
+  font-size: 8px;
+  white-space: nowrap;
+  text-shadow: 0 1px 3px #344a35;
+}
+
+.mg-grass-ground {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 75px;
+  background: linear-gradient(180deg, #8eb58b, #709c70);
+  border-radius: 50% 50% 0 0 / 20% 20% 0 0;
+}
+
+.mg-garden-hint {
+  position: absolute;
+  z-index: 4;
+  bottom: 17px;
+  left: 0;
+  right: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  color: #fff;
+  font-size: 10px;
+}
+
+.mg-butterfly {
+  position: absolute;
+  z-index: 4;
+  font-size: 25px;
+  animation: mg-butterfly 8s ease-in-out infinite;
+}
+
+.butterfly-one {
+  top: 48%;
+  left: 13%;
+}
+
+.butterfly-two {
+  top: 39%;
+  right: 15%;
+  animation-delay: -4s;
+}
+
+.mg-firefly {
+  position: absolute;
+  z-index: 4;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #fff7a6;
+  box-shadow: 0 0 12px 4px #fff6a6a0;
+  animation: mg-glow 2s ease-in-out infinite alternate;
+}
+
+.firefly-one {
+  left: 25%;
+  bottom: 35%;
+}
+
+.firefly-two {
+  right: 27%;
+  bottom: 40%;
+  animation-delay: -1s;
+}
+
+.firefly-three {
+  right: 12%;
+  bottom: 25%;
+  animation-delay: -0.5s;
+}
+
+.mg-rain {
+  position: absolute;
+  z-index: 3;
+  inset: 0;
+  pointer-events: none;
+}
+
+.mg-rain span {
+  position: absolute;
+  top: -20px;
+  width: 1px;
+  height: 17px;
+  background: #eaf6ffb5;
+  animation: mg-rain-fall 0.9s linear infinite;
+}
+
+.mg-rain span:nth-child(2n) {
+  animation-delay: -0.4s;
+}
+
+.mg-rain span:nth-child(3n) {
+  animation-delay: -0.7s;
+}
+
+.mg-plant-section,
+.mg-memory-section,
+.mg-calendar-section {
+  max-width: 1000px;
+  margin: 75px auto 0;
+}
+
+.mg-section-heading {
+  text-align: center;
+  margin-bottom: 28px;
+}
+
+.mg-section-heading h2 {
+  margin: 10px 0 7px;
+  color: #65516a;
+  font-family: "Playfair Display", serif;
+  font-size: clamp(24px, 3vw, 32px);
+  font-weight: 500;
+}
+
+.mg-section-heading p {
+  margin: 0;
+  color: #a092a2;
+  font-size: 12px;
+}
+
+.mg-mood-options {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.mg-mood-option {
+  min-height: 110px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  border: 1px solid #eee4eb;
+  border-radius: 17px;
+  background: #ffffffbd;
+  color: #817287;
+  font-family: inherit;
+  font-size: 12px;
+  cursor: pointer;
+  transition: 0.25s ease;
+}
+
+.mg-mood-option:hover {
+  transform: translateY(-4px);
+  border-color: var(--mood-color);
+}
+
+.mg-mood-option.active {
+  border: 2px solid var(--mood-color);
+  background: color-mix(in srgb, var(--mood-color) 13%, white);
+  box-shadow: 0 7px 20px color-mix(in srgb, var(--mood-color) 20%, transparent);
+  color: #68556c;
+}
+
+.mg-mood-emoji {
+  font-size: 31px;
+}
+
+.mg-selected-message {
+  max-width: 420px;
+  margin: 22px auto 0;
+  padding: 13px 17px;
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  border: 1px solid #eedfe8;
+  border-radius: 15px;
+  background: #fff;
+}
+
+.mg-selected-message > span {
+  font-size: 29px;
+}
+
+.mg-selected-message strong {
+  color: #745b75;
+  font-size: 12px;
+}
+
+.mg-selected-message p {
+  margin: 4px 0 0;
+  color: #a394a2;
+  font-size: 11px;
+}
+
+.mg-plant-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-width: 230px;
+  margin: 22px auto 0;
+  padding: 14px 24px;
+  border: 0;
+  border-radius: 30px;
+  background: linear-gradient(120deg, #d995b0, #b99acb);
+  color: white;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 8px 20px #c995b03d;
+  transition: 0.25s ease;
+}
+
+.mg-plant-button:hover:not(:disabled) {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 25px #c995b055;
+}
+
+.mg-plant-button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.mg-already-planted {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  color: #a38b9d;
+  font-size: 10px;
+}
+
+.mg-memory-stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 15px;
+  margin-bottom: 25px;
+}
+
+.mg-memory-stats > div {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  padding: 20px 10px;
+  border: 1px solid #f0e6ed;
+  border-radius: 18px;
+  background: #ffffffa8;
+}
+
+.mg-stat-icon {
+  font-size: 25px;
+}
+
+.mg-memory-stats strong {
+  color: #715c77;
+  font-family: "Playfair Display", serif;
+  font-size: 25px;
+}
+
+.mg-memory-stats small {
+  color: #a393a4;
+  font-size: 10px;
+}
+
+.mg-memory-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.mg-memory-item {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  padding: 13px 16px;
+  border: 1px solid #eee5ec;
+  border-radius: 14px;
+  background: #ffffffc9;
+  text-align: left;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.mg-memory-item:hover {
+  transform: translateY(-2px);
+  border-color: #d9b1c5;
+}
+
+.mg-memory-flower {
+  font-size: 29px;
+}
+
+.mg-memory-info {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  flex: 1;
+}
+
+.mg-memory-info strong {
+  color: #725f76;
+  font-size: 12px;
+}
+
+.mg-memory-info small {
+  color: #a394a2;
+  font-size: 10px;
+}
+
+.mg-memory-arrow {
+  color: #c49ab2;
+}
+
+.mg-no-memories {
+  padding: 25px;
+  border: 1px dashed #e4cbd9;
+  border-radius: 16px;
+  color: #a28fa0;
+  font-size: 12px;
+  text-align: center;
+}
+
+.mg-calendar {
+  max-width: 560px;
+  margin: 0 auto;
+  padding: 25px;
+  border: 1px solid #eee3eb;
+  border-radius: 22px;
+  background: #ffffffc9;
+  box-shadow: 0 10px 30px #9e829211;
+}
+
+.mg-calendar-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 22px;
+}
+
+.mg-calendar-header h3 {
+  margin: 0;
+  color: #705c74;
+  font-family: "Playfair Display", serif;
+  font-size: 20px;
+  font-weight: 500;
+}
+
+.mg-calendar-header button {
+  width: 34px;
+  height: 34px;
+  display: grid;
+  place-items: center;
+  border: 1px solid #eee2eb;
+  border-radius: 50%;
+  background: #fff;
+  color: #987e9b;
+  cursor: pointer;
+}
+
+.mg-calendar-header button:hover {
+  background: #f8edf3;
+}
+
+.mg-calendar-grid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 7px;
+}
+
+.mg-calendar-weekday {
+  padding: 7px 0;
+  color: #b29cad;
+  font-size: 10px;
+  font-weight: 700;
+  text-align: center;
+}
+
+.mg-calendar-day {
+  position: relative;
+  min-height: 58px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  border: 1px solid transparent;
+  border-radius: 12px;
+  background: #faf6f9;
+  color: #85778b;
+  font-family: inherit;
+  font-size: 11px;
+  cursor: default;
+}
+
+.mg-calendar-day.empty {
+  background: transparent;
+}
+
+.mg-calendar-day.today {
+  border-color: #d79bb5;
+  background: #fff2f7;
+}
+
+.mg-calendar-day.has-entry {
+  background: color-mix(in srgb, var(--day-color) 17%, white);
+  border-color: color-mix(in srgb, var(--day-color) 50%, white);
+  cursor: pointer;
+}
+
+.mg-calendar-day.has-entry:hover {
+  transform: scale(1.06);
+}
+
+.mg-calendar-day small {
+  font-size: 15px;
+}
+
+.mg-calendar-legend {
+  display: flex;
+  justify-content: center;
+  gap: 22px;
+  margin-top: 20px;
+  color: #a393a2;
+  font-size: 10px;
+}
+
+.mg-calendar-legend span {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.mg-calendar-legend i,
+.mg-calendar-legend b {
+  width: 9px;
+  height: 9px;
+  display: inline-block;
+  border-radius: 50%;
+  background: #d9b2c8;
+}
+
+.mg-calendar-legend b {
+  background: #fff;
+  border: 2px solid #d79bb5;
+}
+
+.mg-footer {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin: 65px auto 10px;
+  color: #a18e9f;
+  font-family: "Playfair Display", serif;
+  font-size: 13px;
+}
+
+.mg-footer span {
+  font-size: 18px;
+}
+
+.mg-modal-backdrop {
+  position: fixed;
+  z-index: 9999;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: #30283c75;
+  backdrop-filter: blur(6px);
+}
+
+.mg-entry-modal {
+  position: relative;
+  width: 100%;
+  max-width: 420px;
+  padding: 35px;
+  border: 1px solid #f0e3eb;
+  border-radius: 24px;
+  background: #fffaf8;
+  box-shadow: 0 20px 60px #30283c35;
+  text-align: center;
+  animation: mg-modal-in 0.3s ease both;
+}
+
+.mg-modal-close {
+  position: absolute;
+  top: 15px;
+  right: 15px;
+  width: 32px;
+  height: 32px;
+  display: grid;
+  place-items: center;
+  border: 0;
+  border-radius: 50%;
+  background: #f5eaf0;
+  color: #9a8295;
+  cursor: pointer;
+}
+
+.mg-modal-flower {
+  margin-bottom: 12px;
+  font-size: 58px;
+}
+
+.mg-entry-modal h2 {
+  margin: 9px 0 4px;
+  color: #6c5570;
+  font-family: "Playfair Display", serif;
+  font-size: 28px;
+  font-weight: 500;
+}
+
+.mg-modal-date {
+  margin: 0;
+  color: #a394a2;
+  font-size: 11px;
+}
+
+.mg-modal-mood {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin: 20px 0;
+  padding: 11px;
+  border-radius: 12px;
+  background: #f8edf3;
+  color: #806b82;
+  font-size: 12px;
+}
+
+.mg-modal-mood:first-letter {
+  font-size: 20px;
+}
+
+.mg-entry-modal label {
+  display: block;
+  margin-bottom: 9px;
+  color: #79657d;
+  font-size: 12px;
+  font-weight: 600;
+  text-align: left;
+}
+
+.mg-entry-modal textarea {
+  width: 100%;
+  min-height: 100px;
+  resize: vertical;
+  padding: 13px;
+  border: 1px solid #eadce6;
+  border-radius: 12px;
+  outline: none;
+  background: white;
+  color: #65576b;
+  font-family: inherit;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.mg-entry-modal textarea:focus {
+  border-color: #d29bb6;
+  box-shadow: 0 0 0 3px #d29bb620;
+}
+
+.mg-entry-modal textarea::placeholder {
+  color: #b9aab8;
+}
+
+.mg-save-note {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 14px;
+  padding: 12px;
+  border: 0;
+  border-radius: 25px;
+  background: linear-gradient(120deg, #d995b0, #b99acb);
+  color: white;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+@keyframes mg-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+@keyframes mg-cloud-move {
+  0% { transform: translateX(-30px); }
+  50% { transform: translateX(35px); }
+  100% { transform: translateX(-30px); }
+}
+
+@keyframes mg-grow {
+  from {
+    opacity: 0;
+    transform: scaleY(0.1);
+    transform-origin: bottom;
+  }
+  to {
+    opacity: 1;
+    transform: scaleY(1);
+    transform-origin: bottom;
+  }
+}
+
+@keyframes mg-butterfly {
+  0%, 100% { transform: translate(0, 0) rotate(-10deg); }
+  25% { transform: translate(22px, -20px) rotate(10deg); }
+  50% { transform: translate(45px, 5px) rotate(-5deg); }
+  75% { transform: translate(20px, 22px) rotate(10deg); }
+}
+
+@keyframes mg-glow {
+  from { opacity: 0.3; transform: scale(0.7); }
+  to { opacity: 1; transform: scale(1.4); }
+}
+
+@keyframes mg-rain-fall {
+  from { transform: translateY(-20px); }
+  to { transform: translateY(500px); }
+}
+
+@keyframes mg-modal-in {
+  from { opacity: 0; transform: translateY(15px) scale(0.97); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@media (max-width: 750px) {
+  .mood-garden-page {
+    padding: 25px 4%;
+  }
+
+  .mg-mood-options {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .mg-garden-scene {
+    min-height: 420px;
+  }
+
+  .mg-flower-field {
+    gap: 5px;
+  }
+
+  .mg-grown-flower {
+    width: 43px;
+    flex-basis: 43px;
+  }
+
+  .mg-flower-stem {
+    left: 21px;
+  }
+
+  .mg-memory-list {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 480px) {
+  .mg-header-flower {
+    font-size: 48px;
+  }
+
+  .mg-heading h1 {
+    font-size: 34px;
+  }
+
+  .mg-heading p {
+    font-size: 12px;
+  }
+
+  .mg-garden-scene {
+    min-height: 400px;
+    border-radius: 20px;
+  }
+
+  .mg-weather-label {
+    top: 14px;
+    left: 12px;
+    font-size: 9px;
+  }
+
+  .mg-scene-sun {
+    top: 55px;
+    right: 25px;
+    font-size: 35px;
+  }
+
+  .mg-garden-intro {
+    padding-top: 115px;
+  }
+
+  .mg-garden-intro h2 {
+    font-size: 21px;
+  }
+
+  .mg-flower-field {
+    left: 2%;
+    right: 2%;
+    bottom: 58px;
+    height: 170px;
+    gap: 0;
+  }
+
+  .mg-grown-flower {
+    flex-basis: 38px;
+    width: 38px;
+  }
+
+  .mg-flower-emoji {
+    font-size: 27px;
+  }
+
+  .mg-flower-stem {
+    left: 18px;
+  }
+
+  .mg-flower-date {
+    font-size: 7px;
+  }
+
+  .mg-memory-stats {
+    gap: 7px;
+  }
+
+  .mg-memory-stats > div {
+    padding: 15px 5px;
+  }
+
+  .mg-memory-stats small {
+    font-size: 9px;
+  }
+
+  .mg-calendar {
+    padding: 15px 10px;
+  }
+
+  .mg-calendar-grid {
+    gap: 4px;
+  }
+
+  .mg-calendar-day {
+    min-height: 47px;
+    border-radius: 8px;
+  }
+
+  .mg-calendar-weekday {
+    font-size: 9px;
+  }
+
+  .mg-entry-modal {
+    padding: 28px 20px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mood-garden-page *,
+  .mood-garden-page *::before,
+  .mood-garden-page *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ==================================
+   MOOD GARDEN - EMOTIONAL REFLECTION
+================================== */
+
+.mg-reflection-section {
+  max-width: 1000px;
+  margin: 75px auto 0;
+}
+
+.mg-reflection-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 15px;
+}
+
+.mg-reflection-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 24px 12px;
+  border: 1px solid #f0e4ec;
+  border-radius: 19px;
+  background: #ffffffc9;
+  text-align: center;
+}
+
+.mg-reflection-card > span {
+  font-size: 29px;
+}
+
+.mg-reflection-card strong {
+  color: #715c77;
+  font-family: "Playfair Display", serif;
+  font-size: 22px;
+}
+
+.mg-reflection-card small {
+  color: #a393a4;
+  font-size: 11px;
+}
+
+.mg-reflection-note {
+  display: flex;
+  align-items: flex-start;
+  gap: 13px;
+  margin-top: 18px;
+  padding: 20px;
+  border: 1px solid #eedfe8;
+  border-radius: 17px;
+  background: #fff7fb;
+  color: #bd829c;
+}
+
+.mg-reflection-note svg {
+  flex-shrink: 0;
+}
+
+.mg-reflection-note p {
+  margin: 0;
+  color: #806d82;
+  font-size: 12px;
+  line-height: 1.8;
+}
+
+.mg-mood-stat-list {
+  display: grid;
+  gap: 14px;
+  margin-top: 22px;
+  padding: 22px;
+  border: 1px solid #eee5ec;
+  border-radius: 18px;
+  background: #ffffffc9;
+}
+
+.mg-mood-stat {
+  display: grid;
+  grid-template-columns: 110px 1fr 25px;
+  align-items: center;
+  gap: 12px;
+  color: #806d82;
+  font-size: 11px;
+}
+
+.mg-mood-stat-track {
+  height: 9px;
+  overflow: hidden;
+  border-radius: 20px;
+  background: #f1eaf0;
+}
+
+.mg-mood-stat-track > div {
+  height: 100%;
+  border-radius: inherit;
+  transition: width 0.4s ease;
+}
+
+.mg-mood-stat strong {
+  text-align: right;
+  color: #806d82;
+}
+
+.mg-calendar-flowers {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 1px;
+  font-size: 12px;
+}
+
+.mg-calendar-flowers span {
+  line-height: 1.2;
+}
+
+@media (max-width: 650px) {
+  .mg-reflection-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .mg-mood-stat {
+    grid-template-columns: 85px 1fr 20px;
+    gap: 7px;
+    font-size: 10px;
+  }
+}
+.mg-cloud-status {
+  width: fit-content;
+  margin: 0 auto 20px;
+  padding: 9px 17px;
+  border: 1px solid #eadce9;
+  border-radius: 30px;
+  background: #fff8fc;
+  color: #98758f;
+  font-size: 12px;
+  text-align: center;
+}

@@ -1,0 +1,248 @@
+
+.auth-page {
+  min-height: 100vh;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 45px 18px;
+  position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 15% 20%, #f7dce4 0, transparent 35%),
+    radial-gradient(circle at 85% 80%, #e8d9e9 0, transparent 35%),
+    linear-gradient(135deg, #f8eee8, #f4e5e9, #eee6ef);
+  font-family: inherit;
+  color: #614b55;
+}
+
+.auth-card {
+  width: 100%;
+  max-width: 465px;
+  position: relative;
+  z-index: 2;
+  padding: 42px 40px 30px;
+  border: 1px solid rgba(255,255,255,.85);
+  border-radius: 25px;
+  background: rgba(255, 250, 247, .88);
+  box-shadow: 0 20px 65px rgba(112, 77, 94, .13);
+  backdrop-filter: blur(15px);
+}
+
+.auth-logo {
+  width: 64px;
+  height: 64px;
+  display: grid;
+  place-items: center;
+  margin: 0 auto 17px;
+  border-radius: 50%;
+  background: #f1dce4;
+  color: #a76d83;
+  font-size: 30px;
+}
+
+.auth-eyebrow {
+  text-align: center;
+  font-size: 10px;
+  letter-spacing: 3px;
+  color: #a17b8b;
+  margin-bottom: 13px;
+}
+
+.auth-card h1 {
+  text-align: center;
+  font-family: Georgia, serif;
+  font-size: clamp(25px, 5vw, 32px);
+  font-weight: 400;
+  line-height: 1.25;
+  color: #765565;
+  margin: 0 0 12px;
+}
+
+.auth-subtitle {
+  text-align: center;
+  font-size: 13px;
+  line-height: 1.8;
+  color: #967e88;
+  margin: 0 auto 27px;
+  max-width: 320px;
+}
+
+.auth-tabs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 5px;
+  padding: 5px;
+  background: #f3e8eb;
+  border-radius: 12px;
+  margin-bottom: 25px;
+}
+
+.auth-tabs button {
+  border: none;
+  padding: 11px 5px;
+  border-radius: 9px;
+  background: transparent;
+  color: #997d89;
+  cursor: pointer;
+  font-size: 12px;
+  transition: .25s;
+}
+
+.auth-tabs button.active {
+  background: #fffaf8;
+  color: #98667b;
+  box-shadow: 0 2px 9px rgba(100, 70, 80, .08);
+}
+
+.auth-card form {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.auth-card form label {
+  font-size: 12px;
+  font-weight: 600;
+  color: #806271;
+  margin-top: 7px;
+}
+
+.auth-card form input {
+  width: 100%;
+  padding: 13px 14px;
+  border: 1px solid #ead9df;
+  border-radius: 10px;
+  outline: none;
+  background: #fffdfb;
+  color: #604d57;
+  font-size: 13px;
+  transition: .2s;
+}
+
+.auth-card form input:focus {
+  border-color: #c995aa;
+  box-shadow: 0 0 0 3px rgba(201, 149, 170, .12);
+}
+
+.auth-card form input::placeholder {
+  color: #c0aeb6;
+}
+
+.auth-hint {
+  color: #a38c96;
+  font-size: 10px;
+  margin-top: -4px;
+}
+
+.auth-submit {
+  border: none;
+  border-radius: 11px;
+  margin-top: 17px;
+  padding: 15px;
+  background: linear-gradient(135deg, #bd879d, #a8758c);
+  color: white;
+  font-size: 13px;
+  letter-spacing: .4px;
+  cursor: pointer;
+  transition: .25s;
+}
+
+.auth-submit:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(160, 105, 130, .22);
+}
+
+.auth-submit:disabled {
+  opacity: .6;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.auth-error,
+.auth-message {
+  padding: 11px;
+  border-radius: 9px;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.auth-error {
+  background: #fbe8e8;
+  color: #a44f59;
+}
+
+.auth-message {
+  background: #eaf3e9;
+  color: #587c5b;
+}
+
+.auth-switch {
+  text-align: center;
+  font-size: 12px;
+  color: #927b86;
+  margin: 23px 0 19px;
+}
+
+.auth-switch button {
+  border: none;
+  background: none;
+  color: #a76e87;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.auth-footer {
+  border-top: 1px solid #efe2e5;
+  padding-top: 17px;
+  text-align: center;
+  color: #b194a1;
+  font-family: Georgia, serif;
+  font-size: 11px;
+}
+
+.auth-decoration {
+  position: absolute;
+  color: rgba(174, 125, 151, .25);
+  pointer-events: none;
+  animation: authFloat 5s ease-in-out infinite;
+}
+
+.auth-decoration-one {
+  font-size: 90px;
+  top: 8%;
+  left: 10%;
+}
+
+.auth-decoration-two {
+  font-size: 120px;
+  right: 8%;
+  bottom: 8%;
+  animation-delay: 1.5s;
+}
+
+.auth-decoration-three {
+  font-size: 55px;
+  top: 22%;
+  right: 20%;
+  animation-delay: 2s;
+}
+
+@keyframes authFloat {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(-13px) rotate(8deg); }
+}
+
+@media (max-width: 500px) {
+  .auth-card {
+    padding: 32px 22px 25px;
+  }
+
+  .auth-decoration-one {
+    left: -20px;
+  }
+
+  .auth-decoration-two {
+    right: -25px;
+  }
+}

@@ -1,0 +1,1025 @@
+
+/*
+  Responsive safety layer for Yume no Nikki.
+  Existing components, content, colors, and desktop styling are preserved.
+*/
+
+/* Keep every page inside the available viewport without changing its theme. */
+@media (max-width: 1100px) {
+  .main-content {
+    min-width: 0;
+    overflow: visible;
+    padding-left: clamp(18px, 3vw, 32px);
+    padding-right: clamp(18px, 3vw, 32px);
+  }
+
+  .sidebar {
+    width: 220px;
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+
+  .main-content {
+    width: calc(100% - 220px);
+    margin-left: 220px;
+  }
+
+  .journal-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .editor-card {
+    margin-left: 12px;
+    padding-left: clamp(35px, 6vw, 70px);
+  }
+
+  .notebook-controls {
+    min-width: 0;
+  }
+
+  .theme-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* Tablet */
+@media (min-width: 651px) and (max-width: 900px) {
+  .sidebar {
+    width: 190px;
+    padding: 22px 12px 16px;
+    max-height: 100vh;
+    max-height: 100dvh;
+    overflow-y: auto;
+    overflow-x: hidden;
+  }
+
+  .main-content {
+    width: calc(100% - 190px);
+    margin-left: 190px;
+    padding-left: 20px;
+    padding-right: 20px;
+    overflow: visible;
+  }
+
+  .side-nav {
+    gap: 5px;
+  }
+
+  .side-nav button {
+    min-width: 0;
+    padding-left: 9px;
+    padding-right: 8px;
+    gap: 8px;
+    font-size: 11px;
+  }
+
+  .side-nav button span {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+
+  .topbar {
+    gap: 12px;
+    margin-bottom: 28px;
+  }
+
+  .topbar-right {
+    gap: 10px;
+  }
+
+  .journal-grid,
+  .memory-grid,
+  .theme-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .months-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* Shared protection for all page sections and their grid/flex children. */
+.app-shell,
+.main-content,
+.auth-page,
+.exchange-dashboard,
+.dream-island,
+.emotion-page,
+.letter-exchange,
+.post-office-page,
+.memory-gallery,
+.mood-garden-page,
+.life-train-page,
+.mlu-page,
+.mlu-workspace,
+.story-library-page,
+.scrapbook-studio,
+.secret-pages,
+.time-capsule-page,
+.wish-jar-page {
+  min-width: 0;
+  max-width: 100%;
+}
+
+.app-shell,
+#root {
+  width: 100%;
+  min-width: 0;
+}
+
+img,
+video,
+canvas,
+svg {
+  max-width: 100%;
+}
+
+.journal-grid > *,
+.theme-grid > *,
+.memory-grid > *,
+.exchange-user-list > *,
+.di-country-grid > *,
+.emotion-bottle-grid > *,
+.letter-list > *,
+.post-office-grid > *,
+.mg-memory-list > *,
+.life-train-stations > *,
+.mlu-grid > *,
+.story-bookshelf > *,
+.capsule-grid > *,
+.wish-list-grid > * {
+  min-width: 0;
+}
+
+button,
+input,
+select,
+textarea {
+  max-width: 100%;
+}
+
+input,
+select,
+textarea {
+  min-width: 0;
+}
+
+/* Modals stay inside the visible screen on touch devices. */
+@media (max-width: 700px) {
+  .secret-editor-overlay,
+  .memory-modal,
+  .memory-modal-overlay,
+  .post-compose-overlay,
+  .post-modal-overlay,
+  .post-office-overlay,
+  .story-modal-overlay,
+  .story-library-overlay,
+  .story-editor-overlay,
+  .story-reading-overlay,
+  .life-train-modal-overlay,
+  .life-train-modal-backdrop,
+  .emotion-modal-overlay,
+  .emotion-modal-backdrop,
+  .capsule-modal-overlay,
+  .wish-modal-overlay,
+  .wish-picked-overlay,
+  .mg-modal-overlay,
+  .mg-modal-backdrop,
+  .letter-modal-overlay,
+  .exchange-modal-overlay {
+    padding: 12px;
+    align-items: center;
+    overflow-y: auto;
+  }
+
+  .secret-editor,
+  .memory-modal-content,
+  .post-compose-modal,
+  .opened-letter-modal,
+  .story-editor-modal,
+  .story-reading-modal,
+  .life-train-modal,
+  .life-train-memory-modal,
+  .emotion-create-modal,
+  .emotion-open-modal,
+  .capsule-editor,
+  .capsule-letter,
+  .mg-entry-modal,
+  .letter-compose,
+  .letter-paper {
+    width: 100%;
+    max-width: 100%;
+    max-height: calc(100dvh - 24px);
+    overflow-y: auto;
+  }
+}
+
+/* Phone layout */
+@media (max-width: 650px) {
+  html,
+  body,
+  #root {
+    width: 100%;
+    min-width: 320px;
+    min-height: 100%;
+    overflow-x: clip;
+  }
+
+  .app-shell {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    min-height: 100vh;
+    min-height: 100dvh;
+    overflow-x: clip;
+  }
+
+  .sidebar {
+    position: relative;
+    inset: auto;
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+    max-height: none;
+    padding: 12px 14px 9px;
+    overflow: visible;
+  }
+
+  .brand {
+    max-width: 100%;
+    margin-bottom: 10px;
+  }
+
+  .brand > span:last-child {
+    min-width: 0;
+  }
+
+  .side-nav {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: nowrap;
+    width: 100%;
+    max-width: 100%;
+    gap: 7px;
+    padding: 2px 1px 7px;
+    overflow-x: auto;
+    overflow-y: hidden;
+    overscroll-behavior-x: contain;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: thin;
+  }
+
+  .side-nav button {
+    flex: 0 0 auto !important;
+    width: max-content;
+    min-width: max-content;
+    min-height: 39px;
+    padding: 7px 11px;
+    gap: 7px;
+    font-size: 11px;
+    white-space: nowrap;
+  }
+
+  .side-nav button span {
+    display: inline;
+    white-space: nowrap;
+  }
+
+  .side-nav button em {
+    display: inline-flex;
+  }
+
+  .sidebar-caption,
+  .sidebar-divider,
+  .collection-link,
+  .sidebar-bottom {
+    display: none;
+  }
+
+  .main-content {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    min-height: 0;
+    margin: 0;
+    padding: 0 14px 24px;
+    overflow: visible;
+  }
+
+  .topbar {
+    width: 100%;
+    height: auto;
+    min-height: 58px;
+    margin-bottom: 22px;
+    padding: 9px 0;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+
+  .breadcrumb {
+    min-width: 0;
+    max-width: 100%;
+    overflow-wrap: anywhere;
+  }
+
+  .topbar-right {
+    min-width: 0;
+    max-width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .new-entry-button {
+    max-width: 100%;
+    white-space: nowrap;
+  }
+
+  .welcome-row,
+  .section-heading,
+  .memory-header,
+  .emotion-header,
+  .secret-header,
+  .time-capsule-header,
+  .life-train-section-title,
+  .scrapbook-heading,
+  .mg-header {
+    min-width: 0;
+    flex-wrap: wrap;
+  }
+
+  .welcome-row > *,
+  .section-heading > *,
+  .topbar > *,
+  .topbar-right > * {
+    min-width: 0;
+  }
+
+  .welcome-row h1 {
+    font-size: clamp(30px, 8vw, 38px);
+    overflow-wrap: anywhere;
+  }
+
+  .magic-banner,
+  .weather-widget,
+  .editor-card,
+  .french-letter,
+  .month-card,
+  .journal-card {
+    max-width: 100%;
+    min-width: 0;
+  }
+
+  .editor-card {
+    margin-left: 0;
+    padding: 26px 18px 25px 34px;
+  }
+
+  .journal-grid,
+  .theme-grid,
+  .months-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .notebook-controls {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .notebook-option {
+    min-width: 0;
+  }
+
+  .save-button {
+    justify-self: stretch;
+    width: 100%;
+  }
+
+  .word-count {
+    text-align: left;
+  }
+
+  .memory-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .weather-main-card {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .weather-details {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .weather-hourly-list {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .welcome-content {
+    width: min(94%, 600px);
+    padding: 22px 14px;
+  }
+
+  .welcome-bunny {
+    width: min(190px, 52vw) !important;
+    height: min(190px, 52vw) !important;
+  }
+
+  .auth-page {
+    min-height: 100vh;
+    min-height: 100dvh;
+    padding: 18px 12px;
+  }
+
+  .auth-card {
+    width: 100%;
+    max-width: 440px;
+    margin: auto;
+  }
+
+  .exchange-dashboard,
+  .dream-island,
+  .emotion-page,
+  .letter-exchange,
+  .post-office-page,
+  .memory-gallery,
+  .mood-garden-page,
+  .life-train-page,
+  .mlu-page,
+  .mlu-workspace,
+  .story-library-page,
+  .scrapbook-studio,
+  .secret-pages,
+  .time-capsule-page,
+  .wish-jar-page {
+    width: 100%;
+    max-width: 100%;
+    overflow-wrap: anywhere;
+  }
+
+  .exchange-tabs,
+  .letter-tabs,
+  .di-status-buttons,
+  .secret-header-actions,
+  .post-office-filters,
+  .scrapbook-page-navigation {
+    max-width: 100%;
+    flex-wrap: wrap;
+  }
+
+  .exchange-tabs button,
+  .letter-tabs button {
+    min-width: 0;
+  }
+
+  .exchange-search,
+  .post-office-toolbar,
+  .story-library-controls,
+  .memory-form,
+  .secret-editor-footer {
+    min-width: 0;
+  }
+
+  .di-map-card,
+  .di-map-card svg,
+  .mlu-canvas,
+  .life-train-scene-wrap,
+  .life-train-scene {
+    max-width: 100%;
+  }
+
+  .mg-flower-field,
+  .mg-calendar,
+  .di-country-grid,
+  .emotion-bottle-grid,
+  .letter-list,
+  .post-office-grid,
+  .life-train-stations,
+  .story-bookshelf,
+  .capsule-grid,
+  .wish-list-grid {
+    min-width: 0;
+  }
+}
+
+/* Very narrow phones */
+@media (max-width: 390px) {
+  .main-content {
+    padding-left: 11px;
+    padding-right: 11px;
+  }
+
+  .topbar {
+    align-items: flex-start;
+  }
+
+  .topbar-right {
+    justify-content: flex-start;
+  }
+
+  .memory-grid,
+  .di-country-grid,
+  .emotion-bottle-grid,
+  .life-train-stations,
+  .story-bookshelf {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .weather-hourly-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .secret-lock-card,
+  .auth-card,
+  .post-compose-modal,
+  .opened-letter-modal,
+  .story-editor-modal,
+  .story-reading-modal {
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+}
+
+/* ==========================================
+   YUME NO NIKKI — COMPLETE RESPONSIVE FIX
+   Mobile | Tablet | Laptop | Desktop
+========================================== */
+
+/* Global scrolling and sizing */
+html {
+  width: 100%;
+  min-height: 100%;
+  overflow-x: clip;
+  overflow-y: auto;
+  scroll-behavior: smooth;
+}
+
+body {
+  width: 100%;
+  min-width: 320px;
+  min-height: 100vh;
+  min-height: 100dvh;
+  overflow-x: clip;
+  overflow-y: auto;
+}
+
+#root {
+  width: 100%;
+  min-height: 100vh;
+  min-height: 100dvh;
+  overflow: visible;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+img,
+video,
+canvas,
+svg {
+  max-width: 100%;
+}
+
+/* Main application */
+.app-shell {
+  position: relative;
+  display: flex;
+  width: 100%;
+  min-height: 100vh;
+  min-height: 100dvh;
+  height: auto;
+  overflow: visible;
+}
+
+.main-content {
+  position: relative;
+  min-width: 0;
+  min-height: 100vh;
+  min-height: 100dvh;
+  height: auto;
+  overflow: visible !important;
+  padding-bottom: 35px;
+}
+
+/* Sidebar */
+.sidebar {
+  height: 100vh;
+  height: 100dvh;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.side-nav {
+  min-height: 0;
+  flex: 1;
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.side-nav button {
+  flex-shrink: 0;
+}
+
+/* All page containers */
+.auth-page,
+.exchange-dashboard,
+.dream-island,
+.emotion-page,
+.letter-exchange,
+.post-office-page,
+.memory-gallery,
+.mood-garden-page,
+.life-train-page,
+.mlu-page,
+.mlu-workspace,
+.story-library-page,
+.scrapbook-studio,
+.secret-pages,
+.time-capsule-page,
+.wish-jar-page,
+.diary-exchange-page {
+  min-width: 0;
+  max-width: 100%;
+  height: auto;
+  overflow-wrap: anywhere;
+}
+
+/* Grid and flex safety */
+.journal-grid,
+.memory-grid,
+.theme-grid,
+.capsule-grid,
+.wish-list-grid,
+.story-bookshelf,
+.post-office-grid,
+.life-train-stations {
+  min-width: 0;
+  max-width: 100%;
+}
+
+.journal-grid > *,
+.memory-grid > *,
+.theme-grid > *,
+.capsule-grid > *,
+.wish-list-grid > *,
+.story-bookshelf > * {
+  min-width: 0;
+}
+
+/* Images and media */
+img,
+video {
+  height: auto;
+  object-fit: contain;
+}
+
+canvas {
+  display: block;
+  max-width: 100%;
+}
+
+/* Modals */
+.capsule-modal-overlay,
+.memory-modal-overlay,
+.memory-modal,
+.post-compose-overlay,
+.post-modal-overlay,
+.post-office-overlay,
+.story-modal-overlay,
+.story-library-overlay,
+.story-editor-overlay,
+.story-reading-overlay,
+.life-train-modal-overlay,
+.life-train-modal-backdrop,
+.emotion-modal-overlay,
+.emotion-modal-backdrop,
+.wish-modal-overlay,
+.wish-picked-overlay,
+.mg-modal-overlay,
+.mg-modal-backdrop,
+.letter-modal-overlay,
+.exchange-modal-overlay {
+  max-width: 100%;
+  max-height: 100dvh;
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+button,
+input,
+textarea,
+select {
+  min-width: 0;
+  max-width: 100%;
+}
+
+/* ==========================================
+   WELCOME INTRO — IMPORTANT FIX
+========================================== */
+
+.welcome-screen {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 100%;
+  height: 100vh;
+  height: 100dvh;
+
+  padding: 12px 0;
+
+  overflow-x: hidden;
+  overflow-y: auto;
+
+  overscroll-behavior-y: contain;
+  -webkit-overflow-scrolling: touch;
+}
+
+.welcome-content {
+  width: min(92%, 600px);
+  max-width: 100%;
+
+  min-height: min-content;
+  height: auto;
+
+  margin: auto;
+  padding: clamp(12px, 2.5vh, 25px) 18px;
+
+  flex-shrink: 0;
+  justify-content: center;
+}
+
+.welcome-bunny {
+  width: clamp(115px, 20vh, 190px) !important;
+  height: clamp(115px, 20vh, 190px) !important;
+
+  flex-shrink: 0;
+  margin: 10px auto !important;
+}
+
+.welcome-content h1 {
+  font-size: clamp(32px, 5vw, 55px);
+  line-height: 1.05;
+  margin: 8px 0;
+}
+
+.welcome-message {
+  max-width: 100%;
+  font-size: clamp(15px, 2vw, 19px);
+  line-height: 1.5;
+  margin: 8px 0 15px;
+}
+
+.welcome-book {
+  flex-shrink: 0;
+  margin-bottom: 16px;
+}
+
+.welcome-enter {
+  flex-shrink: 0;
+  max-width: 100%;
+}
+
+.welcome-bottom-note {
+  margin-top: 15px;
+  line-height: 1.7;
+}
+
+/* Short laptop screens */
+@media (max-height: 760px) {
+  .welcome-content {
+    padding-top: 8px;
+    padding-bottom: 8px;
+  }
+
+  .welcome-bunny {
+    width: clamp(105px, 17vh, 155px) !important;
+    height: clamp(105px, 17vh, 155px) !important;
+    margin: 6px auto !important;
+  }
+
+  .welcome-content h1 {
+    font-size: clamp(31px, 5vh, 45px);
+    margin: 6px 0;
+  }
+
+  .welcome-message {
+    margin: 6px 0 10px;
+  }
+
+  .welcome-book {
+    margin-bottom: 10px;
+  }
+
+  .welcome-bottom-note {
+    margin-top: 10px;
+  }
+}
+
+/* ==========================================
+   LARGE DESKTOP
+========================================== */
+
+@media (min-width: 1400px) {
+  .main-content {
+    padding-left: clamp(45px, 4vw, 85px);
+    padding-right: clamp(45px, 4vw, 85px);
+  }
+}
+
+/* ==========================================
+   TABLET
+========================================== */
+
+@media (min-width: 651px) and (max-width: 1000px) {
+  .sidebar {
+    width: 200px;
+  }
+
+  .main-content {
+    width: calc(100% - 200px);
+    margin-left: 200px;
+    padding-left: 22px;
+    padding-right: 22px;
+  }
+
+  .journal-grid,
+  .theme-grid,
+  .memory-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .topbar {
+    flex-wrap: wrap;
+    height: auto;
+    min-height: 58px;
+  }
+}
+
+/* ==========================================
+   MOBILE
+========================================== */
+
+@media (max-width: 650px) {
+  html,
+  body,
+  #root {
+    width: 100%;
+    min-width: 320px;
+    overflow-x: clip;
+    overflow-y: auto;
+  }
+
+  .app-shell {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    min-height: 100dvh;
+    height: auto;
+    overflow: visible;
+  }
+
+  .sidebar {
+    position: relative;
+    inset: auto;
+    width: 100%;
+    height: auto;
+    max-height: none;
+    overflow: visible;
+  }
+
+  .side-nav {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: nowrap;
+    width: 100%;
+    overflow-x: auto;
+    overflow-y: hidden;
+    flex: none;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .main-content {
+    width: 100%;
+    max-width: 100%;
+    min-height: 0;
+    height: auto;
+    margin: 0;
+    padding: 0 14px 30px;
+    overflow: visible !important;
+  }
+
+  .topbar {
+    height: auto;
+    min-height: 55px;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .welcome-row,
+  .section-heading,
+  .time-capsule-header,
+  .memory-header,
+  .emotion-header {
+    flex-wrap: wrap;
+    gap: 14px;
+  }
+
+  .journal-grid,
+  .theme-grid,
+  .months-grid,
+  .notebook-controls {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .memory-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .capsule-grid,
+  .wish-list-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .editor-card {
+    max-width: 100%;
+    margin-left: 0;
+  }
+
+  .welcome-screen {
+    align-items: flex-start;
+    padding: 8px 0;
+  }
+
+  .welcome-content {
+    width: 94%;
+    margin: auto;
+    padding: 12px 10px;
+  }
+
+  .welcome-bunny {
+    width: clamp(110px, 19vh, 165px) !important;
+    height: clamp(110px, 19vh, 165px) !important;
+  }
+
+  .welcome-content h1 {
+    font-size: clamp(32px, 8vw, 43px);
+  }
+
+  .welcome-message {
+    font-size: clamp(14px, 4vw, 17px);
+  }
+
+  .welcome-sparkle {
+    font-size: 20px;
+  }
+
+  .auth-page {
+    padding: 18px 12px;
+    min-height: 100dvh;
+  }
+}
+
+/* Very small phones */
+@media (max-width: 390px) {
+  .main-content {
+    padding-left: 11px;
+    padding-right: 11px;
+  }
+
+  .memory-grid,
+  .di-country-grid,
+  .emotion-bottle-grid,
+  .life-train-stations,
+  .story-bookshelf {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .welcome-top-label {
+    font-size: 8px;
+    letter-spacing: .15em;
+  }
+}
+
+/* Landscape mobile */
+@media (max-width: 900px) and (orientation: landscape) {
+  .welcome-screen {
+    align-items: flex-start;
+  }
+
+  .welcome-bunny {
+    width: 100px !important;
+    height: 100px !important;
+  }
+}
+
