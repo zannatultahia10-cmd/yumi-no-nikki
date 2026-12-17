@@ -15,6 +15,7 @@ export const APP_STORAGE_KEYS = [
   "yume_secret_pages",
   "yume_secret_pin",
   "yume_memory_gallery",
+  "yume_memory_albums",
   "yume_wish_jar",
   "yume_my_story_library",
   "yume_little_universe_v1",

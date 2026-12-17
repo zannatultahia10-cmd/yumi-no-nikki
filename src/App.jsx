@@ -427,71 +427,69 @@ useEffect(() => {
 }, [authLoading, currentUser]);
 
 
-useEffect(() => {
-  if (authLoading) return;
 
+useEffect(() => {
   let cancelled = false;
 
- 
-    
-const restoreAppData = async () => {
-  if (!currentUser?.id) {
-    setAppDataReady(true);
-    return;
-  }
-
-  setAppDataReady(false);
-
-  try {
-    // Clear all previous active data
-    clearActiveAppData();
-
-    setEntries([]);
-    setMoments([]);
-    setTheme("dreamy");
-
-    const cloudData = await loadCloudData(currentUser.id);
-
-    if (cancelled) return;
-
-    if (cloudData && Object.keys(cloudData).length > 0) {
-      // Restore only this account's cloud data
-      writeLocalAppData(cloudData);
-
-      setTheme(
-        typeof cloudData.yume_theme === "string"
-          ? cloudData.yume_theme
-          : "dreamy"
-      );
-
-      setEntries(
-        Array.isArray(cloudData.yume_entries)
-          ? cloudData.yume_entries
-          : []
-      );
-
-      setMoments(
-        Array.isArray(cloudData.yume_calendar_moments)
-          ? cloudData.yume_calendar_moments
-          : []
-      );
-
-      console.log("Yume Account Cloud Data Restored!");
-    } else {
-      // New account: start with empty data
-      console.log("New Account: Started With Empty Data.");
+  const restoreAppData = async () => {
+    if (!currentUser?.id) {
+      setAppDataReady(true);
+      return;
     }
 
-    if (cancelled) return;
+    setAppDataReady(false);
 
-    setAppDataReady(true);
-  } catch (error) {
-    console.error("Yume Cloud Restore Error:", error);
-  }
-};
+    try {
+      // Clear all previous active data
+      clearActiveAppData();
 
+      setEntries([]);
+      setMoments([]);
+      setTheme("dreamy");
 
- 
+      const cloudData = await loadCloudData(currentUser.id);
+
+      if (cancelled) return;
+
+      if (cloudData && Object.keys(cloudData).length > 0) {
+        // Restore only this account's cloud data
+        writeLocalAppData(cloudData);
+
+        setTheme(
+          typeof cloudData.yume_theme === "string"
+            ? cloudData.yume_theme
+            : "dreamy"
+        );
+
+        setEntries(
+          Array.isArray(cloudData.yume_entries)
+            ? cloudData.yume_entries
+            : []
+        );
+
+        setMoments(
+          Array.isArray(cloudData.yume_calendar_moments)
+            ? cloudData.yume_calendar_moments
+            : []
+        );
+
+        console.log("Yume Account Cloud Data Restored!");
+      } else {
+        // New account: start with empty data
+        console.log("New Account: Started With Empty Data.");
+      }
+
+      if (cancelled) return;
+
+      setAppDataReady(true);
+    } catch (error) {
+      console.error("Yume Cloud Restore Error:", error);
+
+      if (!cancelled) {
+        setAppDataReady(true);
+      }
+    }
+  };
 
   restoreAppData();
 
@@ -1054,11 +1052,35 @@ const deleteEntryComment = async (commentId) => {
 };
 
 
-  const deleteEntry = (id) => {
-    setEntries((current) =>
-      current.filter((entry) => entry.id !== id)
-    );
-  };
+  const deleteEntry = async (id) => {
+  const entry = entries.find((item) => item.id === id);
+
+  if (!entry) return;
+
+  // Delete from Supabase first
+  if (entry.supabaseId && currentUser?.id) {
+    const { error } = await supabase
+      .from("diaries")
+      .delete()
+      .eq("id", entry.supabaseId)
+      .eq("user_id", currentUser.id);
+
+    if (error) {
+      console.error("Diary deletion failed:", error);
+      setNotice("Could not delete diary. Please try again.");
+      window.setTimeout(() => setNotice(""), 3200);
+      return;
+    }
+  }
+
+  // Remove from the app only after successful cloud deletion
+  setEntries((current) =>
+    current.filter((item) => item.id !== id)
+  );
+
+  setNotice("Your diary has been deleted. ♡");
+  window.setTimeout(() => setNotice(""), 3200);
+};
 
   const goToWrite = () => {
     setActiveView("today");

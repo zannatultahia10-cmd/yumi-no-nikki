@@ -1300,6 +1300,7 @@
   font-size: 20px;
   animation: wishConfettiFall 2.2s ease-in both;
 }
+
 .wish-celebration-confetti span:nth-child(3n) {
   color: #d8b36b;
 }
